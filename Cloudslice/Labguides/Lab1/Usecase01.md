@@ -1,4 +1,4 @@
-# Use Case 01: Build a retail operations data agent with Microsoft Fabric IQ
+# Usecase 01: Build a retail operations data agent with Microsoft Fabric IQ
 
 **Estimated duration:** 75 minutes
 
