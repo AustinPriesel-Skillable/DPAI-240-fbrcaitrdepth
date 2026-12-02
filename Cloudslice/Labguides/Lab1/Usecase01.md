@@ -1,4 +1,4 @@
-# Use Case 01: Build a business ontology and data agent in Microsoft Fabric IQ
+# Use Case 01: Build a retail operations data agent with Microsoft Fabric IQ
 
 **Estimated duration:** 75 minutes
 
