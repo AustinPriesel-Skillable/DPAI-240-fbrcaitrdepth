@@ -2,11 +2,11 @@
 
 **Estimated duration:** 75 minutes
 
-**Introduction**
+## Introduction
 
 The **Ontology (preview)** item in **Microsoft Fabric IQ** is a business-centric semantic layer. In an ontology, you define **entity types** (such as stores, products, and shipments), their **properties**, the **relationships** between them, and business **rules**, and then bind them to data in OneLake. People and AI agents can then ask questions in natural language without knowing the underlying tables or joins.
 
-**Scenario**
+## Scenario
 
 **Zava** is a fictional multi-region retailer that sells general merchandise, perishable goods, and frozen products, such as ice cream and frozen pizza, through its network of stores. Regional distribution centers ship products to the stores, and every store has refrigeration units that keep frozen products at a safe temperature.
 
@@ -24,7 +24,7 @@ Today, an analyst answers it by joining tables by hand, and each team has its ow
 
 In this lab, you are a data engineer at Zava. You build an ontology named **RetailSalesOntology** in **Microsoft Fabric IQ** that describes Zava’s stores, products, inventory, shipments, and refrigeration units in business terms, with shared definitions and rules. You then use the **Ontology agent** to answer the question in natural language. Finally, you create the **Zava Ops Agent**, a Fabric data agent that gives the operations team the same answers.
 
-**Objectives**
+## Objectives
 
 In this lab, you will:
 
@@ -40,19 +40,19 @@ In this lab, you will:
 
 - Create, test, and publish a **Fabric data agent** that uses the ontology
 
-**Solution architecture**
+## Solution architecture
 
 The solution has four layers. The **data layer** in OneLake holds Zava’s lakehouse tables and refrigeration telemetry. The **semantic layer** in Fabric IQ describes that data in business terms with the ontology, and a graph model is materialized from it. In the **agent layer**, the Ontology agent and the Zava Ops Agent use the ontology as context. In the **consumption layer**, data engineers build the ontology, and the operations team asks questions in Fabric and other Microsoft tools.
 
 ![](./media/image1.png)
 
-**Detailed architecture**
+## Detailed architecture
 
 The following diagram shows the components that you create in each exercise of this lab.
 
 ![](./media/image2.png)
 
-**Prerequisites**
+## Prerequisites
 
 - A Fabric workspace on an F2 or higher capacity
 
@@ -70,10 +70,10 @@ In this exercise, you prepare the two data sources for the ontology: a lakehouse
 
 1.  Open your browser, go to +++https://app.fabric.microsoft.com/+++, and sign in with the following credentials:
 
-|              |                                                  |
-|--------------|--------------------------------------------------|
-| **Username** | +++@lab.CloudPortalCredential(User1).Username+++ |
-| **Password** | +++@lab.CloudPortalCredential(User1).Password+++ |
+    |              |                                                  |
+    |--------------|--------------------------------------------------|
+    | **Username** | +++@lab.CloudPortalCredential(User1).Username+++ |
+    | **Password** | +++@lab.CloudPortalCredential(User1).Password+++ |
 
 2.  On the **Welcome to Fabric** page, select **+ New workspace**.
 
@@ -141,11 +141,13 @@ In this exercise, you prepare the two data sources for the ontology: a lakehouse
 
     ![](./media/image16.png)
 
+
     ![](./media/image17.png)
 
 14. Repeat the same steps for **fact_inventory_positions.csv**.
 
     ![](./media/image18.png)
+
 
     ![](./media/image19.png)
 
@@ -153,11 +155,13 @@ In this exercise, you prepare the two data sources for the ontology: a lakehouse
 
     ![](./media/image20.png)
 
+
     ![](./media/image21.png)
 
 16. Repeat the same steps for **dim_refrigeration_units.csv**.
 
     ![](./media/image22.png)
+
 
     ![](./media/image23.png)
 
@@ -652,7 +656,7 @@ Metadata and rules tell AI agents what your data *means*: which locations are st
 
 3.  In the **Metadata** dialog, enter the following text in the **Description** field, and then select **Update**:
 
-- +++Filtered locations binding where LocationType = STORE; priorityDefinition=Tier 1 stores require same-day response.+++
+    +++Filtered locations binding where LocationType = STORE; priorityDefinition=Tier 1 stores require same-day response.+++
 
     ![](./media/image122.png)
 
@@ -678,10 +682,10 @@ Metadata and rules tell AI agents what your data *means*: which locations are st
 
 9.  In the **Metadata** dialog, under **Additional metadata**, select **+ Add** and add the following two key-value pairs. Then select **Update**.
 
-| Key                             | Value                                                                                                                                                                                                               |
-|---------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| +++On-Shelf Availability %+++   | +++On-shelf availability percentage is calculated by dividing the total ShelfAvailableUnits by the total ShelfCapacityUnits. If total ShelfCapacityUnits is zero, the result is blank to avoid division by zero.+++ |
-| +++Low On-Shelf Availability+++ | +++On-Shelf Availability % less than 95+++                                                                                                                                                                          |
+    | Key                             | Value                                                                                                                                                                                                               |
+    |---------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+    | +++On-Shelf Availability %+++   | +++On-shelf availability percentage is calculated by dividing the total ShelfAvailableUnits by the total ShelfCapacityUnits. If total ShelfCapacityUnits is zero, the result is blank to avoid division by zero.+++ |
+    | +++Low On-Shelf Availability+++ | +++On-Shelf Availability % less than 95+++                                                                                                                                                                          |
 
     ![](./media/image128.png)
 
@@ -766,7 +770,7 @@ A **property description** explains what the values in one column mean. You add 
 
 6.  Enter +++Inventory at risk+++ as the **Name** and the following **Definition**. Link **Store** and **Inventory**, and then select **Create**.
 
-- +++A store inventory position is at risk when projected on-hand inventory falls below safety stock before the next scheduled delivery.+++
+    +++A store inventory position is at risk when projected on-hand inventory falls below safety stock before the next scheduled delivery.+++
 
     ![](./media/image142.png)
 
@@ -776,7 +780,7 @@ A **property description** explains what the values in one column mean. You add 
 
 8.  Enter +++Late replenishment+++ as the **Name** and the following **Definition**. Link **Shipment**, and then select **Create**.
 
-- +++A replenishment shipment is late when its estimated arrival is more than four hours after its scheduled arrival.+++
+    +++A replenishment shipment is late when its estimated arrival is more than four hours after its scheduled arrival.+++
 
     ![](./media/image144.png)
 
@@ -898,6 +902,7 @@ The graph is **optional**: the ontology works without it. You add a graph when t
 
     ![](./media/image165.png)
 
+
     ![](./media/image166.png)
 
     **Note:** If materialization takes longer than 3 to 4 minutes, continue with Exercise 6 and return to Task 4 later.
@@ -950,7 +955,7 @@ The **Ontology agent (preview)** is an AI assistant inside the ontology. It read
 
 3.  In the **Say something** box, enter the following question, and then select the **Send** arrow:
 
-- +++Which frozen products are stocked at Tier 1 stores in the West?+++
+    +++Which frozen products are stocked at Tier 1 stores in the West?+++
 
     ![](./media/image173.png)
 
@@ -960,7 +965,7 @@ The **Ontology agent (preview)** is an AI assistant inside the ontology. It read
 
 5.  Enter the follow-up question, and then select **Send**:
 
-- +++Which of those inventory positions are below safety stock?+++
+    +++Which of those inventory positions are below safety stock?+++
 
     ![](./media/image175.png)
 
@@ -970,7 +975,7 @@ The **Ontology agent (preview)** is an AI assistant inside the ontology. It read
 
 7.  Enter the next question, and then select **Send**:
 
-- +++Which affected stores had a qualifying refrigeration-temperature exception?+++
+    +++Which affected stores had a qualifying refrigeration-temperature exception?+++
 
     ![](./media/image177.png)
 
@@ -982,7 +987,7 @@ The **Ontology agent (preview)** is an AI assistant inside the ontology. It read
 
 1.  Enter the Zava scenario question, and then select **Send**:
 
-- +++Which high-priority stores in the West have frozen products below safety stock, a recent refrigeration-temperature exception, and on-shelf availability below target? For each store, show the next inbound shipment and its expected arrival.+++
+    +++Which high-priority stores in the West have frozen products below safety stock, a recent refrigeration-temperature exception, and on-shelf availability below target? For each store, show the next inbound shipment and its expected arrival.+++
 
     ![](./media/image179.png)
 
@@ -1034,13 +1039,13 @@ How it works: the **ontology** provides the business meaning (entity types, rela
 
 2.  In the **Agent instructions** pane, enter the following text:
 
-- +++You are the Zava Ops Agent for the Zava store operations team. Answer questions about stores, products, inventory, shipments, refrigeration units, and refrigeration telemetry. Use the business definitions, metadata, and rules in RetailSalesOntology. When a question uses a vague term such as “recent”, state the assumption you used. Show store and product names, not only IDs. Present lists as tables, sorted by the most urgent issue first. If the data can’t answer the question, say so instead of guessing.+++
+    +++You are the Zava Ops Agent for the Zava store operations team. Answer questions about stores, products, inventory, shipments, refrigeration units, and refrigeration telemetry. Use the business definitions, metadata, and rules in RetailSalesOntology. When a question uses a vague term such as “recent”, state the assumption you used. Show store and product names, not only IDs. Present lists as tables, sorted by the most urgent issue first. If the data can’t answer the question, say so instead of guessing.+++
 
     ![](./media/image188.png)
 
 3.  On the ribbon, next to **Runtime**, select **Preview**.
 
-- **Important:** Microsoft recommends the **Preview** runtime when an ontology is the data source. With the **Standard** runtime, the agent can fail to find the join path between entity types and return no data.
+    **Important:** Microsoft recommends the **Preview** runtime when an ontology is the data source. With the **Standard** runtime, the agent can fail to find the join path between entity types and return no data.
 
 **Tip:** Keep shared business definitions, such as *Tier 1* or *Low On-Shelf Availability*, in the **ontology**, not in the agent instructions. Then every agent that uses the ontology gets the same definitions.
 
@@ -1050,7 +1055,7 @@ In each step, enter the prompt in the **Ask a question to test the data agent’
 
 1.  Enter the following prompt:
 
-- +++Which frozen products are stocked at Tier 1 stores in the West?+++
+    +++Which frozen products are stocked at Tier 1 stores in the West?+++
 
     ![](./media/image189.png)
 
@@ -1064,25 +1069,34 @@ In each step, enter the prompt in the **Ask a question to test the data agent’
 
 4.  Enter the follow-up prompt:
 
-- +++Which of those inventory positions are below safety stock?+++
+    +++Which of those inventory positions are below safety stock?+++
 
     ![](./media/image192.png)
+
+
+    ![](./media/image193.png)
 
 5.  Try the following prompts. Each one tests a different part of the ontology:
 
     - **Business definition from the metadata:** +++What is the on-shelf availability of frozen products for each store? Flag the stores with low on-shelf availability.+++
 
+    ![](./media/image194.png)
+
+    ![](./media/image195.png)
+
     - **Telemetry from the eventhouse (KQL):** +++Which refrigeration units in Seattle had the highest temperature readings?+++
 
-    - **Shipments:** +++What inbound shipments are expected for Seattle Market, and when do they arrive?+++
+    ![](./media/image196.png)
 
 6.  Ask the scenario question in two parts. The data agent sends each question to one underlying source, so it doesn’t combine the lakehouse and the eventhouse in a single query:
 
     - +++Which Tier 1 stores in the West have frozen products below safety stock and on-shelf availability below target? Show the next inbound shipment for each store.+++
 
+    ![](./media/image197.png)
+
     - +++For those stores, did any refrigeration unit stay above -18 °C for more than 20 minutes recently?+++
 
-- Compare the result with the Ontology agent’s answer in Exercise 6.
+    - Compare the result with the Ontology agent’s answer in Exercise 6.
 
 7.  To start a new conversation at any time, select **Clear chat** (the brush icon at the top of the test pane).
 
@@ -1102,9 +1116,16 @@ In each step, enter the prompt in the **Ask a question to test the data agent’
 
 1.  On the **Home** ribbon, select **Publish**.
 
+    ![](./media/image198.png)
+
+
+    ![](./media/image199.png)
+
 2.  Enter the following description, and then select **Publish**:
 
-- +++Answers Zava store operations questions about store inventory, safety stock, on-shelf availability, inbound shipments, refrigeration units, and freezer telemetry, using the RetailSalesOntology business definitions and rules.+++
+    +++Answers Zava store operations questions about store inventory, safety stock, on-shelf availability, inbound shipments, refrigeration units, and freezer telemetry, using the RetailSalesOntology business definitions and rules.+++
+
+    ![](./media/image199.png)
 
 3.  Verify that the agent is published. You can switch between the **Draft** and **Published** versions from the menu in the upper-right corner.
 
@@ -1114,35 +1135,13 @@ In each step, enter the prompt in the **Ask a question to test the data agent’
 
 1.  In the left navigation bar, select your workspace, and then select **Workspace settings** in the upper-right corner.
 
+    ![](./media/image200.png)
+
 2.  On the **General** tab, scroll down to **Delete workspace**, select **Remove this workspace**, and then confirm the deletion.
 
-    ![](./media/image193.png)
+    ![](./media/image201.png)
 
 **Note:** Deleting the workspace also deletes the ontology, the graph model, and the data agent. If you plan to try the optional extensions, do them before you clean up.
-
-## Optional extensions
-
-If you finish early, try these tasks before you clean up.
-
-### Extension A: Add a Sale entity type from a semantic model with the Ontology agent
-
-1.  In the workspace, select **Import** \> **Report, Paginated Report or Workbook** \> **From this computer**, and upload **C:\LabFiles\Lab1\SalesReport.pbix**.
-
-2.  In **RetailSalesOntology**, select **Ontology agent** on the ribbon. In **Plan** mode, enter the following prompt, and then select **Send**:
-
-- +++Create a new entity type called Sale, bound to data in the Sales table from the SalesReport semantic model inside this workspace.+++
-
-3.  Review the plan in the agent’s response. Switch to **Act** mode, enter +++Apply the entity type plan+++, and then select **Send**.
-
-4.  Select **Sale** in the **Explorer** pane, select **View Entity Type details**, and verify that **Sale** has the metrics **Gross Margin %** and **Net Sales**.
-
-### Extension B: Organize entity types with a namespace
-
-1.  On the **Home** ribbon, select **+ Namespace**. Enter +++ColdChain+++ as the name, and then select **Create**.
-
-2.  Select **Refrigeration Unit** in the **Explorer** pane, and then select **View Entity Type details**. In the **Details** section, select the edit icon next to **Namespace**, and select **ColdChain**.
-
-3.  Repeat step 2 for **Refrigeration Telemetry**.
 
 **Summary**
 
